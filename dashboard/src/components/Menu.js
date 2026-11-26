@@ -32,7 +32,7 @@ const Menu = () => {
           {/* Return to Main Website */}
           <li>
             <a
-              href="https://trade-pulse-full-stack-equity-portfolio-analytics-platform.vercel.app/"
+              href="https://trade-pulse-full-stack-equity-portf.vercel.app/"
               style={{ textDecoration: "none" }}
             >
               <p className={menuClass}>Home</p>
