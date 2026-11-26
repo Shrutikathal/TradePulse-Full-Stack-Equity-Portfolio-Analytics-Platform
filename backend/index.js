@@ -2,7 +2,7 @@ require("dotenv").config();
 
 const express = require("express");
 const mongoose = require("mongoose");
-const bodyParser = require("body-parser");
+// const bodyParser = require("body-parser");
 const cors = require("cors");
 
 const { HoldingsModel } = require("./model/HoldingsModel");
@@ -16,7 +16,24 @@ const uri = process.env.MONGO_URL;
 const app = express();
 
 app.use(cors());
-app.use(bodyParser.json());
+app.use(express.json());
+
+app.use((err, req, res, next) => {
+  if (err instanceof SyntaxError && err.status === 400 && "body" in err) {
+    return res.status(400).json({
+      message: "Invalid JSON format",
+    });
+  }
+
+  next(err);
+});
+
+app.get("/", (req, res) => {
+  res.json({
+    status: "OK",
+    message: "TradePulse API is running",
+  });
+});
 
 // app.get("/addHoldings", async (req, res) => {
 //   let tempHoldings = [
@@ -137,7 +154,7 @@ app.use(bodyParser.json());
 //       qty: item.qty,
 //       avg: item.avg,
 //       price: item.price,
-//       net: item.day,
+//       net: item.net,
 //       day: item.day,
 //     });
 
@@ -197,21 +214,83 @@ app.get("/allPositions", async (req, res) => {
   res.json(allPositions);
 });
 
+app.get("/allOrders", async (req, res) => {
+  let allOrders = await OrdersModel.find({});
+  res.json(allOrders);
+});
+
+// app.post("/newOrder", async (req, res) => {
+//   let newOrder = new OrdersModel({
+//     name: req.body.name,
+//     qty: req.body.qty,
+//     price: req.body.price,
+//     mode: req.body.mode,
+//   });
+
+//   newOrder.save();
+
+//   res.send("Order saved!");
+// });
+
 app.post("/newOrder", async (req, res) => {
-  let newOrder = new OrdersModel({
-    name: req.body.name,
-    qty: req.body.qty,
-    price: req.body.price,
-    mode: req.body.mode,
+  try {
+    const { name, qty, price, mode } = req.body;
+
+    if (!name || qty === undefined || price === undefined || !mode) {
+      return res.status(400).json({
+        message: "All order fields are required",
+      });
+    }
+
+    if (qty <= 0 || price <= 0) {
+      return res.status(400).json({
+        message: "Quantity and price must be greater than 0",
+      });
+    }
+
+    if (!["BUY", "SELL"].includes(mode.toUpperCase())) {
+      return res.status(400).json({
+        message: "Order mode must be BUY or SELL",
+      });
+    }
+
+    const newOrder = new OrdersModel({
+      name: name.toUpperCase(),
+      qty,
+      price,
+      mode: mode.toUpperCase(),
+    });
+
+    await newOrder.save();
+
+    res.status(201).json({
+      message: "Order saved successfully",
+      order: newOrder,
+    });
+  } catch (error) {
+    console.error("Order creation error:", error);
+
+    res.status(500).json({
+      message: "Failed to create order",
+    });
+  }
+});
+
+// app.listen(PORT, () => {
+//   console.log("App started!");
+//   mongoose.connect(uri);
+//   console.log("DB started!");
+// });
+
+mongoose
+  .connect(uri)
+  .then(() => {
+    console.log("MongoDB connected successfully!");
+
+    app.listen(PORT, () => {
+      console.log(`TradePulse API running on port ${PORT}`);
+    });
+  })
+  .catch((error) => {
+    console.error("MongoDB connection failed:", error.message);
   });
-
-  newOrder.save();
-
-  res.send("Order saved!");
-});
-
-app.listen(PORT, () => {
-  console.log("App started!");
-  mongoose.connect(uri);
-  console.log("DB started!");
-});
