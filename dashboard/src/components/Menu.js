@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
@@ -14,111 +15,72 @@ const Menu = () => {
 
   return (
     <div className="menu-container">
-      <img
-        src="logo.svg"
-        alt="TradePulse Logo"
-        style={{ width: "60px" }}
-      />
+      <a
+        href="https://trade-pulse-full-stack-equity-portfolio-analytics-platform.vercel.app/"
+        title="Go to TradePulse Home"
+      >
+        <img
+          src="logo.svg"
+          alt="TradePulse Logo"
+          style={{ width: "60px" }}
+        />
+      </a>
 
       <div className="menus">
         <ul>
+          {/* Return to Main Website */}
           <li>
-            <Link
+            <a
+              href="https://trade-pulse-full-stack-equity-portfolio-analytics-platform.vercel.app/"
               style={{ textDecoration: "none" }}
-              to="/"
             >
-              <p
-                className={
-                  location.pathname === "/"
-                    ? activeMenuClass
-                    : menuClass
-                }
-              >
+              <p className={menuClass}>Home</p>
+            </a>
+          </li>
+
+          <li>
+            <Link style={{ textDecoration: "none" }} to="/">
+              <p className={location.pathname === "/" ? activeMenuClass : menuClass}>
                 Dashboard
               </p>
             </Link>
           </li>
 
           <li>
-            <Link
-              style={{ textDecoration: "none" }}
-              to="/orders"
-            >
-              <p
-                className={
-                  location.pathname === "/orders"
-                    ? activeMenuClass
-                    : menuClass
-                }
-              >
+            <Link style={{ textDecoration: "none" }} to="/orders">
+              <p className={location.pathname === "/orders" ? activeMenuClass : menuClass}>
                 Orders
               </p>
             </Link>
           </li>
 
           <li>
-            <Link
-              style={{ textDecoration: "none" }}
-              to="/holdings"
-            >
-              <p
-                className={
-                  location.pathname === "/holdings"
-                    ? activeMenuClass
-                    : menuClass
-                }
-              >
+            <Link style={{ textDecoration: "none" }} to="/holdings">
+              <p className={location.pathname === "/holdings" ? activeMenuClass : menuClass}>
                 Holdings
               </p>
             </Link>
           </li>
 
           <li>
-            <Link
-              style={{ textDecoration: "none" }}
-              to="/positions"
-            >
-              <p
-                className={
-                  location.pathname === "/positions"
-                    ? activeMenuClass
-                    : menuClass
-                }
-              >
+            <Link style={{ textDecoration: "none" }} to="/positions">
+              <p className={location.pathname === "/positions" ? activeMenuClass : menuClass}>
                 Positions
               </p>
             </Link>
           </li>
 
           <li>
-            <Link
-              style={{ textDecoration: "none" }}
-              to="/funds"
-            >
-              <p
-                className={
-                  location.pathname === "/funds"
-                    ? activeMenuClass
-                    : menuClass
-                }
-              >
+            <Link style={{ textDecoration: "none" }} to="/funds">
+              <p className={location.pathname === "/funds" ? activeMenuClass : menuClass}>
                 Funds
               </p>
             </Link>
           </li>
 
           <li>
-            <Link
-              style={{ textDecoration: "none" }}
-              to="/apps"
-            >
-              <p
-                className={
-                  location.pathname === "/apps"
-                    ? activeMenuClass
-                    : menuClass
-                }
-              >
+            <Link style={{ textDecoration: "none" }} to="/apps">
+              <p className={location.pathname === "/apps" ? activeMenuClass : menuClass}>
                 Apps
               </p>
             </Link>
